@@ -52,7 +52,7 @@ h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0
 
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
-.panel img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; }
+.panel img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; }
 .panel figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .plan { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .plan li { display: grid; grid-template-columns: 112px 1fr; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
@@ -135,6 +135,7 @@ footer .wrap { padding-block: 32px 40px; }
   <div class="wrap">
     <a href="#quick">Quick reference</a>
     <a href="#pac">PAC clinic</a>
+    <a href="#workflows">Workflows</a>
     <a href="#links">More resources</a>
     <a href="#videos">Videos</a>
     <a href="#numbers">Key numbers</a>
@@ -160,13 +161,13 @@ footer .wrap { padding-block: 32px 40px; }
           <li><b>Heparin</b><span>Draw up 400 U/kg at the start. Draw up protamine only when ready to wean off bypass.</span></li>
         </ul>
         <p class="note">Tight coronaries: no TXA until the patient is fully heparinised.</p>
-        <figure style="margin:16px 0 0"><img src="media/img1.jpg" alt="Dr Justin's CABG notes, original screenshot" loading="lazy"><figcaption>Original screenshot</figcaption></figure>
+        <figure style="margin:16px 0 0"><img src="media/img1.jpg" width="499" height="1080" alt="Dr Justin's CABG notes, original screenshot" loading="lazy"><figcaption>Original screenshot</figcaption></figure>
       </div>
       <div class="panel">
         <h3>Bleeding management algorithm</h3>
-        <figure style="margin:0"><img src="media/img2.jpg" alt="Bleeding management algorithm in cardiac surgery: hyperfibrinolysis, residual heparin, clot strength, thrombin generation, protamine overdose, ongoing bleeding" loading="lazy"><figcaption>Work top to bottom. Recheck ROTEM 10–15 minutes after each treatment.</figcaption></figure>
+        <figure style="margin:0"><img src="media/img2.jpg" width="904" height="1280" alt="Bleeding management algorithm in cardiac surgery: hyperfibrinolysis, residual heparin, clot strength, thrombin generation, protamine overdose, ongoing bleeding" loading="lazy"><figcaption>Work top to bottom. Recheck ROTEM 10–15 minutes after each treatment.</figcaption></figure>
         <h3 style="margin-top:22px">Cardiovascular A5 algorithm (ROTEM)</h3>
-        <figure style="margin:0"><img src="media/img3.jpg" alt="Cardiovascular A5 ROTEM algorithm for diffuse bleeding after heparin reversal: tranexamic acid, protamine, fibrinogen concentrate or cryoprecipitate, platelets, PCC or FFP, protamine overdose check, recheck with a new sample" loading="lazy"><figcaption>Step by step: TXA if hyperfibrinolysis → protamine if residual heparin (CT<sub>IN</sub>/CT<sub>HEP</sub> ≥ 1.25) → fibrinogen if A5<sub>FIB</sub> &lt; 9 mm → platelets if A5<sub>EX</sub> &lt; 30 mm with normal FIBTEM → PCC or FFP if CT<sub>EX</sub> &gt; 80 s → suspect protamine overdose if CT<sub>IN</sub> and CT<sub>HEP</sub> &gt; 280 s.</figcaption></figure>
+        <figure style="margin:0"><img src="media/img3.jpg" width="828" height="937" alt="Cardiovascular A5 ROTEM algorithm for diffuse bleeding after heparin reversal: tranexamic acid, protamine, fibrinogen concentrate or cryoprecipitate, platelets, PCC or FFP, protamine overdose check, recheck with a new sample" loading="lazy"><figcaption>Step by step: TXA if hyperfibrinolysis → protamine if residual heparin (CT<sub>IN</sub>/CT<sub>HEP</sub> ≥ 1.25) → fibrinogen if A5<sub>FIB</sub> &lt; 9 mm → platelets if A5<sub>EX</sub> &lt; 30 mm with normal FIBTEM → PCC or FFP if CT<sub>EX</sub> &gt; 80 s → suspect protamine overdose if CT<sub>IN</sub> and CT<sub>HEP</sub> &gt; 280 s.</figcaption></figure>
       </div>
     </div>
   </div>
@@ -196,6 +197,38 @@ footer .wrap { padding-block: 32px 40px; }
           <li><b>4</b><span>Fills in the PAC booking form and puts it in the PAC clinic.</span></li>
         </ul>
         <p class="note">Any problem with the CTS PAC workflow: tell the CTS PAC coordinator, who will liaise with Prof Fitry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="workflows">
+  <div class="wrap">
+    <h2>Fibryga &amp; ROTEM cartridge workflows</h2>
+    <p class="sub">Who does what, from prescription to payment. Tap a chart to enlarge it, or open the PDF to use the forms, Google Sheets and QR links (UMMC Google account needed).</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Fibryga workflow</h3>
+        <ul class="plan">
+          <li><b>Before</b><span>Consent and agreement to pay, signed LOU, details in the "FIBRYGA WORKFLOW" Google Sheet, prescribe in iPesakit (outpatients: on admission).</span></li>
+          <li><b>Can pay</b><span>Pharmacy screens (urgent: ext 2384 8am–10pm, ext 2502 10pm–8am). SN ICU issues from the ADC. Return unused vials, record vials used, patient pays at PharmUMMC, Menara Utama.</span></li>
+          <li><b>Can't pay</b><span>Consider alternatives, or email TPKS and Pn Fatimang for approval <em>before</em> use.</span></li>
+        </ul>
+        <p class="note">If the patient doesn't pay, the ADC isn't restocked, and anaesthetists chase the payment. ADC buffer stock: 9 vials.</p>
+        <figure style="margin:16px 0 0"><img src="media/fibryga.jpg" width="1100" height="1555" alt="Fibryga workflow flowchart for staff nurses, anaesthetists and intensivists at UMMC" loading="lazy"></figure>
+        <p style="margin:10px 0 0"><a href="docs/Fibryga_Workflow.pdf" target="_blank" rel="noopener">Open the PDF ↗</a></p>
+      </div>
+      <div class="panel">
+        <h3>ROTEM cartridge purchase</h3>
+        <ul class="plan">
+          <li><b>Prescribe</b><span>The doctor writes a memo to Pharm Selatan: RM435 per cartridge.</span></li>
+          <li><b>0800–1630</b><span>Patient pays at the Pharm Selatan counter. The DDA nurse in Main OT confirms payment and releases the cartridge.</span></li>
+          <li><b>After hours</b><span>Doctor guides an online transfer, shows the receipt to the DDA nurse in Main OT, then emails Pharm Selatan the receipt, phone number, name and RN.</span></li>
+          <li><b>Refund</b><span>Unused items: Main OT stamps the original receipt, then Pharm Selatan pays the refund.</span></li>
+        </ul>
+        <p class="note">A valid receipt is enough to release the cartridge. Don't wait for the Google Sheet.</p>
+        <figure style="margin:16px 0 0"><img src="media/rotem-cartridge.jpg" width="1100" height="1555" alt="ROTEM cartridge purchase workflow in PPUM, revised 22 Oct 2026" loading="lazy"></figure>
+        <p style="margin:10px 0 0"><a href="docs/ROTEM_Cartridge_Workflow.pdf" target="_blank" rel="noopener">Open the PDF ↗</a></p>
       </div>
     </div>
   </div>
