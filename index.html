@@ -1,0 +1,430 @@
+<title>CTS Posting Prep Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky section bar, then four bands — quick reference, videos, key numbers, the notes reader (index rail + page column). */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #5a6875;
+  --line: #d9e0e6;
+  --accent: #0f6b7a;      /* drape teal */
+  --accent-soft: #e2f0f2;
+  --alert: #b3263a;       /* arterial red */
+  --alert-soft: #fbe9ec;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e151b; --surface: #16202a; --ink: #e6edf2; --muted: #93a3b0; --line: #26343f;
+  --accent: #5cc3cf; --accent-soft: #15323a; --alert: #f07a8a; --alert-soft: #3a1c23; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e151b; --surface: #16202a; --ink: #e6edf2; --muted: #93a3b0; --line: #26343f;
+  --accent: #5cc3cf; --accent-soft: #15323a; --alert: #f07a8a; --alert-soft: #3a1c23; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+header.top .wrap { padding-block: 28px 22px; display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: 1; margin: 0; letter-spacing: .005em; text-wrap: balance; }
+.lede { margin: 6px 0 0; color: var(--muted); max-width: 64ch; }
+
+nav.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.bar .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+nav.bar a { flex: none; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .02em; padding: 6px 12px; border-radius: 6px; }
+nav.bar a:hover { background: var(--accent-soft); color: var(--accent); }
+
+section.band { padding-block: 40px 8px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.1; margin: 0 0 4px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
+h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0 8px; letter-spacing: .01em; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.panel img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--line); cursor: zoom-in; }
+.panel figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.plan { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.plan li { display: grid; grid-template-columns: 112px 1fr; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+.plan li:first-child { border-top: 0; padding-top: 0; }
+.plan b { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); padding-top: 2px; }
+.plan span { min-width: 0; }
+.note { background: var(--alert-soft); color: var(--ink); border-left: 3px solid var(--alert); padding: 10px 12px; border-radius: 0 6px 6px 0; font-size: 14px; margin-top: 14px; }
+
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.vid { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 16px; align-items: start; min-width: 0; }
+.vid video { width: 100%; max-width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 6px; display: block; }
+.vid .meta { min-width: 0; }
+.player { min-width: 0; display: grid; gap: 8px; }
+.parts { display: flex; flex-wrap: wrap; gap: 4px; }
+.parts button { font: 500 12px var(--mono); min-width: 30px; padding: 4px 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
+.parts button[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.parts button:hover { border-color: var(--accent); }
+.vid .len { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.vid p { margin: 6px 0 0; font-size: 14px; }
+@media (max-width: 560px) { .vid { grid-template-columns: 1fr; } .vid video { max-width: 260px; } }
+
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.card dl { margin: 0; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
+.card dt, .card dd { padding: 7px 0; border-top: 1px solid var(--line); margin: 0; font-size: 14px; }
+.card dt:first-of-type, .card dd:first-of-type { border-top: 0; }
+.card dd { font-family: var(--mono); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.card dd small { display: block; color: var(--muted); font-family: var(--body); font-size: 12px; }
+.lines { display: grid; gap: 8px; }
+.lumen { display: grid; grid-template-columns: 14px 78px 1fr; gap: 10px; align-items: center; font-size: 14px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--muted); }
+.lumen b { font-family: var(--mono); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+
+.reader { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: start; }
+.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); max-height: calc(100vh - 84px); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px; }
+.index h4 { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 10px 10px 4px; }
+.index a { display: grid; grid-template-columns: 1fr auto; gap: 8px; text-decoration: none; color: var(--ink); font-size: 13.5px; padding: 5px 10px; border-radius: 5px; }
+.index a:hover { background: var(--accent-soft); }
+.index a span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pages { display: grid; gap: 18px; min-width: 0; }
+.page { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.page img { display: block; width: 100%; height: auto; aspect-ratio: 1100 / 1557; cursor: zoom-in; }
+.page figcaption { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--surface); padding: 6px 12px; border-top: 1px solid var(--line); }
+.chapter { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 14px 0 -6px; color: var(--accent); }
+.chapter:first-child { margin-top: 0; }
+@media (max-width: 820px) {
+  .reader { grid-template-columns: 1fr; }
+  .index { position: static; max-height: none; columns: 2 200px; column-gap: 6px; }
+  .index h4 { break-after: avoid; }
+}
+
+.lightbox { position: fixed; inset: 0; z-index: 20; background: rgba(5, 10, 14, .92); overflow: auto; padding: calc(env(safe-area-inset-top, 0px) + 52px) max(12px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 12px) max(12px, env(safe-area-inset-left, 0px)); }
+.lightbox img { display: block; margin: 0 auto; max-width: min(100%, 1400px); width: 100%; height: auto; background: #fff; border-radius: 4px; }
+.lightbox button { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: max(12px, env(safe-area-inset-right, 0px)); font: 600 15px var(--body); background: #fff; color: #14202b; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+
+footer { color: var(--muted); font-size: 13px; }
+footer .wrap { padding-block: 32px 40px; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Cardiothoracic anaesthesia · UMMC</div>
+    <h1>CTS Posting Prep Kit</h1>
+    <p class="lede">Notes, videos and quick references for everyone starting the CTS posting. Read the CABG section of the notes first, then watch the two videos.</p>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+  <div class="wrap">
+    <a href="#quick">Quick reference</a>
+    <a href="#pac">PAC clinic</a>
+    <a href="#videos">Videos</a>
+    <a href="#numbers">Key numbers</a>
+    <a href="#notes">CTS notes</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="quick">
+  <div class="wrap">
+    <h2>Quick reference</h2>
+    <p class="sub">One consultant's CABG plan and the ROTEM-guided bleeding algorithm. Tap any image to see it full size.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Dr Justin's CABG plan</h3>
+        <ul class="plan">
+          <li><b>Induction</b><span>Midazolam (total 5 mg), fentanyl, propofol, atracurium. Antibiotic 30 min before incision.</span></li>
+          <li><b>Ventilation</b><span>FiO₂ 1.0, flow 1–1.5 L/min, PEEP off. Recruit the lung coming off bypass, then add PEEP.</span></li>
+          <li><b>Fentanyl</b><span>1000 mcg: 500 mcg for boluses, 500 mcg as infusion (10 mcg/ml). Morphine 10 mg towards the end. If fentanyl is short: 500 mcg fentanyl + 20 mg morphine. No remifentanil.</span></li>
+          <li><b>Relaxant</b><span>Atracurium for intubation, then infusion. Green syringe; use two if more than 5 ml.</span></li>
+          <li><b>Propofol</b><span>Keep the leftover in the tray: before TOE probe insertion, and to bring BP down if hypertensive.</span></li>
+          <li><b>TXA</b><span>50 mg/kg (4.5 g is enough for 90+ kg). 1/3 at start, 1/3 on CPB, 1/3 off CPB, or 1/3 loading and the rest over 4 h.</span></li>
+          <li><b>Heparin</b><span>Draw up 400 U/kg at the start. Draw up protamine only when ready to wean off bypass.</span></li>
+        </ul>
+        <p class="note">Tight coronaries: no TXA until the patient is fully heparinised.</p>
+        <figure style="margin:16px 0 0"><img src="media/img1.jpg" alt="Dr Justin's CABG notes, original screenshot" loading="lazy"><figcaption>Original screenshot</figcaption></figure>
+      </div>
+      <div class="panel">
+        <h3>Bleeding management algorithm</h3>
+        <figure style="margin:0"><img src="media/img2.jpg" alt="Bleeding management algorithm in cardiac surgery: hyperfibrinolysis, residual heparin, clot strength, thrombin generation, protamine overdose, ongoing bleeding" loading="lazy"><figcaption>Work top to bottom. Recheck ROTEM 10–15 minutes after each treatment.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pac">
+  <div class="wrap">
+    <h2>CTS PAC clinic</h2>
+    <p class="sub">Every Friday, with one of us in charge of the clinic.</p>
+    <div class="two">
+      <div class="panel">
+        <h3>Friday clinic</h3>
+        <ul class="plan">
+          <li><b>8 am</b><span>Order bloods and take them ourselves. Sending patients to the blood collection centre (pusat pengambilan darah) takes too long.</span></li>
+          <li><b>Next</b><span>Patient goes for CXR and ECG.</span></li>
+          <li><b>~11 am</b><span>Start reviewing patients. The CTS MO sees them as well.</span></li>
+        </ul>
+        <p class="note">CTS can't give patients a definitive operation date. That's normal.</p>
+      </div>
+      <div class="panel">
+        <h3>Referral workflow</h3>
+        <p style="margin-top:0">The CTS MO does all of these:</p>
+        <ul class="plan">
+          <li><b>1</b><span>Posts the patient details in the WhatsApp group "CTS PAC CLINIC PPUM".</span></li>
+          <li><b>2</b><span>Fills in their Google Form.</span></li>
+          <li><b>3</b><span>Adds the patient to the PAC clinic list.</span></li>
+          <li><b>4</b><span>Fills in the PAC booking form and puts it in the PAC clinic.</span></li>
+        </ul>
+        <p class="note">Any problem with the CTS PAC workflow: tell the CTS PAC coordinator, who will liaise with Prof Fitry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="videos">
+  <div class="wrap">
+    <h2>Videos</h2>
+    <p class="sub">Two short procedure videos. Each one plays straight through its numbered parts; tap a number to jump ahead.</p>
+    <div class="videos">
+      <div class="vid">
+        <div class="player"><video id="v1" controls playsinline preload="metadata" poster="media/poster1.jpg" data-name="v1" data-parts="5"></video><div class="parts" aria-label="Video parts"></div></div>
+        <div class="meta">
+          <div class="len">1 min 52 s</div>
+          <h3>Securing a femoral arterial line</h3>
+          <p>Suturing the 16G angiocath and six-inch extension so it doesn't dislodge. Distal knot at the skin then around the hub; proximal knot just above the entry point, with both ends wrapped around the hub.</p>
+          <p>See the femoral art line steps in the notes, pages 6–7.</p>
+        </div>
+      </div>
+      <div class="vid">
+        <div class="player"><video id="v2" controls playsinline preload="metadata" poster="media/poster2.jpg" data-name="v2" data-parts="11"></video><div class="parts" aria-label="Video parts"></div></div>
+        <div class="meta">
+          <div class="len">4 min 16 s</div>
+          <h3>Reconstituting fibrinogen concentrate</h3>
+          <p>Preparing Fibryga with the transfer device and drawing it up into syringes.</p>
+          <p>Dose (g) = (target − actual A5 FIBTEM) × weight ÷ 160. Aim for an A5 FIBTEM of 12 mm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="numbers">
+  <div class="wrap">
+    <h2>Key numbers</h2>
+    <p class="sub">Taken from the CTS notes v2.0. Bosses differ, so confirm doses with your consultant on the day.</p>
+    <div class="numbers">
+      <div class="card">
+        <h3>Anticoagulation</h3>
+        <dl>
+          <dt>Heparin</dt><dd>400 U/kg<small>TBW, neat bolus via CVP port</small></dd>
+          <dt>ACT for aortic cannulation</dt><dd>&gt; 350 s</dd>
+          <dt>ACT for CPB</dt><dd>&gt; 400 s</dd>
+          <dt>ACT for DHCA</dt><dd>&gt; 450 s</dd>
+          <dt>Heparin rebolus</dt><dd>100–200 U/kg<small>max 600 U/kg total</small></dd>
+          <dt>Protamine</dt><dd>1 mg : 100 U<small>80% of dose in 100 ml NS</small></dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Before CPB</h3>
+        <dl>
+          <dt>Tranexamic acid</dt><dd>2 g<small>or 50 mg/kg split in thirds</small></dd>
+          <dt>Cefuroxime</dt><dd>1.5 g<small>30 min pre-incision, repeat 4-hourly</small></dd>
+          <dt>Penicillin allergy</dt><dd>Clindamycin 600 mg<small>repeat 6-hourly</small></dd>
+          <dt>Midazolam</dt><dd>5–10 mg</dd>
+          <dt>Rocuronium</dt><dd>1 mg/kg</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Infusion dilutions</h3>
+        <dl>
+          <dt>Noradrenaline</dt><dd>4 mg / 50 ml</dd>
+          <dt>Adrenaline</dt><dd>3 mg / 50 ml</dd>
+          <dt>Dexmedetomidine</dt><dd>200 mcg / 50 ml</dd>
+          <dt>Milrinone</dt><dd>20 mg / 50 ml<small>0.375–0.75 mcg/kg/min</small></dd>
+          <dt>Vasopressin</dt><dd>20 U / 50 ml<small>0.01–0.04 U/min</small></dd>
+          <dt>Remifentanil</dt><dd>2.5 mg / 50 ml<small>50 mcg/ml</small></dd>
+          <dt>Atracurium</dt><dd>8 vials neat / 20 ml<small>2 ml/h</small></dd>
+          <dt>Insulin</dt><dd>50 U / 50 ml NS</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Targets</h3>
+        <dl>
+          <dt>SBP during aortic cannulation</dt><dd>90–100 mmHg</dd>
+          <dt>SBP during transfer</dt><dd>100–120 mmHg</dd>
+          <dt>HCT on CPB</dt><dd>20–25%</dd>
+          <dt>Potassium</dt><dd>&gt; 4.0</dd>
+          <dt>Rewarming rate</dt><dd>1 °C / 3 min</dd>
+          <dt>Cerebral SaO₂ drop</dt><dd>&lt; 20% from baseline</dd>
+          <dt>Core temp, CABG / DHCA</dt><dd>32 °C / 18 °C</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>CVL lumen labels</h3>
+        <div class="lines">
+          <div class="lumen"><span class="dot" style="background:#ffffff"></span><b>Distal</b><span>White. CVP and boluses (phenylephrine, morphine, heparin)</span></div>
+          <div class="lumen"><span class="dot" style="background:#f2c94c"></span><b>Medial</b><span>Yellow. All other infusions</span></div>
+          <div class="lumen"><span class="dot" style="background:#2f6fd6"></span><b>Proximal</b><span>Blue. Inotropes and vasopressors</span></div>
+        </div>
+        <p class="note">Label every line, IVD and CVP included. Run them neatly under the breathing circuit.</p>
+      </div>
+      <div class="card">
+        <h3>ROTEM corrections</h3>
+        <dl>
+          <dt>Fibrinogen dose (g)</dt><dd>(12 − A5) × wt ÷ 160</dd>
+          <dt>Cryoprecipitate</dt><dd>4–5 U ≈ 1 g</dd>
+          <dt>TXA for hyperfibrinolysis</dt><dd>15–25 mg/kg</dd>
+          <dt>Protamine for residual heparin</dt><dd>0.3–0.5 mg/kg</dd>
+          <dt>PCC / FFP</dt><dd>10–15 U/kg · 10–15 ml/kg</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="notes">
+  <div class="wrap">
+    <h2>CTS notes</h2>
+    <p class="sub">CTS notes v2.0 (2025) by Dr Phil, Dr Nantni, Dr Jayden and Dr Liyana. 85 pages, plus textbook chapters and past exam questions at the end. Pick a topic from the index.</p>
+    <div class="reader">
+      <aside class="index" id="index" aria-label="Notes index"></aside>
+      <div class="pages" id="pages"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">For teaching within the posting. Doses and practices vary between consultants; always confirm on the day.</div>
+</footer>
+
+<div class="lightbox" id="lb" hidden>
+  <button type="button" id="lbClose">Close</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+(function () {
+  var groups = [
+    ["CABG: step by step", [
+      ["Induction and drugs before CPB", 1],
+      ["Infusion prep", 2],
+      ["Line labels", 4],
+      ["Sedline, mask and intubation", 5],
+      ["CVL and femoral art line", 6],
+      ["Parasternal block", 7],
+      ["CVP port and PAFC sheath", 8],
+      ["TOE, defib and LiDCO", 9],
+      ["Sternotomy, heparin and CPB", 10],
+      ["Protamine to skin closure", 12],
+      ["ROTEM, transfer and CICU", 13],
+      ["Lung recruitment and PEEP", 14],
+      ["Serdang dosing guides", 15]
+    ]],
+    ["Cardiac viva Q&A", [
+      ["TOE, sternotomy, heparin", 17],
+      ["Cannulation and cardioplegia", 20],
+      ["Weaning off CPB", 21],
+      ["Aortic arch repair and DHCA", 22],
+      ["HD/HF and remote anaesthesia", 24],
+      ["Haemodynamic parameters", 26],
+      ["Goal-directed therapy", 27],
+      ["CPB and cardioplegia photos", 29]
+    ]],
+    ["Thoracic Q&A", [
+      ["Preop functional tests", 30],
+      ["Lung resection and smoking", 32],
+      ["DLT size, insertion, OLV", 34],
+      ["Bronchial blockers", 37],
+      ["VATS sympathectomy", 38]
+    ]],
+    ["Other Q&A", [
+      ["Coagulation tests and ROTEM", 39],
+      ["Fall in cerebral SaO₂", 45],
+      ["Cardiac output by ultrasound", 46],
+      ["Pulmonary hypertension", 48],
+      ["Clearsight, larynx, thyroid", 49]
+    ]],
+    ["Further reading", [
+      ["Cardiopulmonary bypass", 50],
+      ["Lung isolation techniques", 57],
+      ["POCUS and echocardiography", 64],
+      ["Past exam SAQs", 70],
+      ["Clinical cases", 79]
+    ]]
+  ];
+  var TOTAL = 85;
+  var starts = {};
+  groups.forEach(function (g) { g[1].forEach(function (t) { starts[t[1]] = t[0]; }); });
+  var groupStart = {};
+  groups.forEach(function (g) { groupStart[g[1][0][1]] = g[0]; });
+
+  var idx = document.getElementById("index");
+  groups.forEach(function (g) {
+    var h = document.createElement("h4"); h.textContent = g[0]; idx.appendChild(h);
+    g[1].forEach(function (t) {
+      var a = document.createElement("a"); a.href = "#p" + t[1];
+      a.appendChild(document.createTextNode(t[0]));
+      var s = document.createElement("span"); s.textContent = "p" + t[1]; a.appendChild(s);
+      idx.appendChild(a);
+    });
+  });
+
+  var pages = document.getElementById("pages");
+  var current = "";
+  for (var n = 1; n <= TOTAL; n++) {
+    if (groupStart[n]) {
+      var c = document.createElement("div"); c.className = "chapter"; c.textContent = groupStart[n]; pages.appendChild(c);
+    }
+    if (starts[n]) current = starts[n];
+    var f = document.createElement("figure"); f.className = "page"; f.id = "p" + n;
+    var img = document.createElement("img");
+    img.src = "pages/p" + (n < 10 ? "0" + n : n) + ".jpg";
+    img.loading = n <= 2 ? "eager" : "lazy";
+    img.alt = "CTS notes page " + n + ": " + current;
+    f.appendChild(img);
+    var cap = document.createElement("figcaption");
+    var l = document.createElement("span"); l.textContent = current;
+    var r = document.createElement("span"); r.textContent = "Page " + n + " / " + TOTAL;
+    cap.appendChild(l); cap.appendChild(r); f.appendChild(cap);
+    pages.appendChild(f);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("video[data-parts]"), function (v) {
+    var name = v.getAttribute("data-name"), total = +v.getAttribute("data-parts"), cur = 1;
+    var bar = v.parentNode.querySelector(".parts"), btns = [];
+    function url(i) { return "media/" + name + "_" + (i < 10 ? "0" + i : i) + ".mp4"; }
+    function load(i, play) {
+      cur = i; v.src = url(i);
+      btns.forEach(function (b, k) { b.setAttribute("aria-current", k + 1 === i ? "true" : "false"); });
+      if (play) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    for (var i = 1; i <= total; i++) {
+      (function (i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = i;
+        b.setAttribute("aria-label", "Part " + i + " of " + total);
+        b.addEventListener("click", function () { load(i, true); });
+        bar.appendChild(b); btns.push(b);
+      })(i);
+    }
+    v.addEventListener("ended", function () { if (cur < total) load(cur + 1, true); });
+    load(1, false);
+  });
+
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg");
+  function close() { lb.hidden = true; lbImg.removeAttribute("src"); document.body.style.overflow = ""; }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.tagName === "IMG" && (t.closest(".page") || t.closest(".panel"))) {
+      lbImg.src = t.src; lbImg.alt = t.alt; lb.hidden = false; lb.scrollTop = 0; document.body.style.overflow = "hidden";
+    } else if (t === lb || t.id === "lbClose") { close(); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) close(); });
+})();
+</script>
