@@ -67,9 +67,9 @@ a.linkcard .src { font: 500 11px var(--mono); text-transform: uppercase; letter-
 a.linkcard .arrow { margin-left: auto; flex: none; font-size: 20px; color: var(--accent); }
 .note { background: var(--alert-soft); color: var(--ink); border-left: 3px solid var(--alert); padding: 10px 12px; border-radius: 0 6px 6px 0; font-size: 14px; margin-top: 14px; }
 
-.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-.vid { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 16px; align-items: start; min-width: 0; }
-.vid video { width: 100%; max-width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 6px; display: block; }
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: start; }
+.vid { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; min-width: 0; }
+.vid video { height: 420px; width: auto; max-width: 100%; margin: 0 auto; aspect-ratio: 9 / 16; background: #000; border-radius: 6px; display: block; }
 .vid .meta { min-width: 0; }
 .player { min-width: 0; display: grid; gap: 8px; }
 .parts { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -78,7 +78,8 @@ a.linkcard .arrow { margin-left: auto; flex: none; font-size: 20px; color: var(-
 .parts button:hover { border-color: var(--accent); }
 .vid .len { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .vid p { margin: 6px 0 0; font-size: 14px; }
-@media (max-width: 560px) { .vid { grid-template-columns: 1fr; } .vid video { max-width: 260px; } }
+.vid .parts { justify-content: center; }
+@media (max-width: 560px) { .vid video { height: 380px; } }
 
 .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
@@ -220,7 +221,7 @@ footer .wrap { padding-block: 32px 40px; }
 <section class="band" id="videos">
   <div class="wrap">
     <h2>Videos</h2>
-    <p class="sub">Two short procedure videos. Each one plays straight through its numbered parts; tap a number to jump ahead.</p>
+    <p class="sub">Two short procedure videos and a parasternal block talk. The procedure videos play straight through their numbered parts; tap a number to jump ahead.</p>
     <div class="videos">
       <div class="vid">
         <div class="player"><video id="v1" controls playsinline preload="metadata" poster="media/poster1.jpg" data-name="v1" data-parts="5"></video><div class="parts" aria-label="Video parts"></div></div>
@@ -252,7 +253,7 @@ footer .wrap { padding-block: 32px 40px; }
           <div class="len">YouTube · Jeff Gadsden</div>
           <h3>Parasternal nerve blocks</h3>
           <p>Regional anaesthesia for sternotomy pain.</p>
-          <p><a href="https://youtu.be/Mw_YC_09vME" target="_blank" rel="noopener">Watch on YouTube ↗</a> if the player doesn't load.</p>
+          <p><a href="https://youtu.be/Mw_YC_09vME" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
         </div>
       </div>
     </div>
