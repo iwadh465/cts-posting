@@ -59,6 +59,12 @@ h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0
 .plan li:first-child { border-top: 0; padding-top: 0; }
 .plan b { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); padding-top: 2px; }
 .plan span { min-width: 0; }
+a.linkcard { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
+a.linkcard:hover { border-color: var(--accent); }
+a.linkcard h3 { margin: 0 0 2px; }
+a.linkcard p { margin: 0; color: var(--muted); font-size: 14px; }
+a.linkcard .src { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+a.linkcard .arrow { margin-left: auto; flex: none; font-size: 20px; color: var(--accent); }
 .note { background: var(--alert-soft); color: var(--ink); border-left: 3px solid var(--alert); padding: 10px 12px; border-radius: 0 6px 6px 0; font-size: 14px; margin-top: 14px; }
 
 .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
@@ -124,6 +130,7 @@ footer .wrap { padding-block: 32px 40px; }
   <div class="wrap">
     <a href="#quick">Quick reference</a>
     <a href="#pac">PAC clinic</a>
+    <a href="#links">More resources</a>
     <a href="#videos">Videos</a>
     <a href="#numbers">Key numbers</a>
     <a href="#notes">CTS notes</a>
@@ -183,6 +190,23 @@ footer .wrap { padding-block: 32px 40px; }
         </ul>
         <p class="note">Any problem with the CTS PAC workflow: tell the CTS PAC coordinator, who will liaise with Prof Fitry.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="links">
+  <div class="wrap">
+    <h2>More resources</h2>
+    <p class="sub">These open in a new tab on OneDrive and Google Docs.</p>
+    <div class="two">
+      <a class="panel linkcard" href="https://1drv.ms/u/s!AmYELJTAbslQg5IGOTF5_mNiaTdu4g?e=USoqzs" target="_blank" rel="noopener">
+        <div><div class="src">OneDrive</div><h3>CME for Masters Trainee</h3><p>CME material for masters trainees.</p></div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="panel linkcard" href="https://docs.google.com/document/d/1eTHbf8mG9ob7jQTVbSHY2yZG3rzXiL8bXqZKcEIVVmA/edit?usp=sharing" target="_blank" rel="noopener">
+        <div><div class="src">Google Docs</div><h3>CTS Survival Notes</h3><p>Shared survival notes for the posting.</p></div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
