@@ -240,6 +240,21 @@ footer .wrap { padding-block: 32px 40px; }
           <p>Dose (g) = (target − actual A5 FIBTEM) × weight ÷ 160. Aim for an A5 FIBTEM of 12 mm.</p>
         </div>
       </div>
+      <div class="vid">
+        <div class="player" id="yt"><a href="https://youtu.be/Mw_YC_09vME" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;aspect-ratio:16/9;border-radius:6px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px"><span style="font-size:34px" aria-hidden="true">▶</span>Play on YouTube</a></div>
+        <script>
+          // Embed the player where the host allows it (e.g. GitHub Pages); the claude.ai viewer blocks outside frames.
+          if (/github\.io$/.test(location.hostname)) {
+            document.getElementById('yt').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/Mw_YC_09vME" title="Parasternal Nerve Blocks, Jeff Gadsden" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+          }
+        </script>
+        <div class="meta">
+          <div class="len">YouTube · Jeff Gadsden</div>
+          <h3>Parasternal nerve blocks</h3>
+          <p>Regional anaesthesia for sternotomy pain.</p>
+          <p><a href="https://youtu.be/Mw_YC_09vME" target="_blank" rel="noopener">Watch on YouTube ↗</a> if the player doesn't load.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
