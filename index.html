@@ -242,7 +242,7 @@ footer .wrap { padding-block: 32px 40px; }
 <section class="band" id="videos">
   <div class="wrap">
     <h2>Videos</h2>
-    <p class="sub">Two short procedure videos and a parasternal block talk. The procedure videos play straight through their numbered parts; tap a number to jump ahead.</p>
+    <p class="sub">Two short procedure videos and two regional block talks. The procedure videos play straight through their numbered parts; tap a number to jump ahead.</p>
     <div class="videos">
       <div class="vid">
         <div class="player"><video id="v1" controls playsinline preload="metadata" poster="media/poster1.jpg" data-name="v1" data-parts="5"></video><div class="parts" aria-label="Video parts"></div></div>
@@ -263,13 +263,7 @@ footer .wrap { padding-block: 32px 40px; }
         </div>
       </div>
       <div class="vid">
-        <div class="player" id="yt"><a href="https://youtu.be/Mw_YC_09vME" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;aspect-ratio:16/9;border-radius:6px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px"><span style="font-size:34px" aria-hidden="true">▶</span>Play on YouTube</a></div>
-        <script>
-          // Embed the player where the host allows it (e.g. GitHub Pages); the claude.ai viewer blocks outside frames.
-          if (/github\.io$/.test(location.hostname)) {
-            document.getElementById('yt').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/Mw_YC_09vME" title="Parasternal Nerve Blocks, Jeff Gadsden" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-          }
-        </script>
+        <div class="player" data-yt="Mw_YC_09vME" data-yt-title="Parasternal Nerve Blocks, Jeff Gadsden"><a href="https://youtu.be/Mw_YC_09vME" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;aspect-ratio:16/9;border-radius:6px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px"><span style="font-size:34px" aria-hidden="true">▶</span>Play on YouTube</a></div>
         <div class="meta">
           <div class="len">YouTube · Jeff Gadsden</div>
           <h3>Parasternal nerve blocks</h3>
@@ -277,7 +271,24 @@ footer .wrap { padding-block: 32px 40px; }
           <p><a href="https://youtu.be/Mw_YC_09vME" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
         </div>
       </div>
+      <div class="vid">
+        <div class="player" data-yt="D92ZbS8fMY0" data-yt-title="Ultrasound guided thoracic paravertebral block, Jeff Gadsden"><a href="https://youtu.be/D92ZbS8fMY0" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;aspect-ratio:16/9;border-radius:6px;background:var(--accent-soft);color:var(--accent);text-decoration:none;font-family:var(--display);font-weight:600;font-size:18px"><span style="font-size:34px" aria-hidden="true">▶</span>Play on YouTube</a></div>
+        <div class="meta">
+          <div class="len">YouTube · Jeff Gadsden</div>
+          <h3>Thoracic paravertebral block</h3>
+          <p>Ultrasound-guided technique, for thoracotomy and VATS analgesia.</p>
+          <p><a href="https://youtu.be/D92ZbS8fMY0" target="_blank" rel="noopener">Open on YouTube ↗</a></p>
+        </div>
+      </div>
     </div>
+    <script>
+      // Embed players where the host allows it (e.g. GitHub Pages); the claude.ai viewer blocks outside frames.
+      if (/github\.io$/.test(location.hostname)) {
+        document.querySelectorAll("[data-yt]").forEach(function (el) {
+          el.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + el.dataset.yt + '" title="' + el.dataset.ytTitle + '" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:6px" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        });
+      }
+    </script>
   </div>
 </section>
 
